@@ -21,8 +21,8 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`requirements.txt` pins every package with `==` (numpy 2.3.3, pytest 9.2.0 and pytest's own
-dependencies). The program itself needs only numpy; there is no API key, no GPU and no network access.
+`requirements.txt` pins every package with `==` (numpy 2.3.3, pytest 9.2.0, ruff 0.17.6 and
+pytest's own dependencies). The program itself needs only numpy; there is no API key, no GPU and no network access.
 
 ## Run the tests
 
@@ -30,7 +30,13 @@ dependencies). The program itself needs only numpy; there is no API key, no GPU 
 python -m pytest
 ```
 
-The same command runs on GitHub Actions on every push (`.github/workflows/tests.yml`, Python 3.12).
+and the style check:
+
+```bash
+ruff check .
+```
+
+Both run on GitHub Actions on every push and pull request (`.github/workflows/tests.yml`, Python 3.12).
 
 ## Train, resume, evaluate
 

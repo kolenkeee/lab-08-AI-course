@@ -43,11 +43,12 @@ grow with the days.
 - **Test tool: `pytest`.** Considered: `unittest`. `pytest` gives `tmp_path` for checkpoint files and
   `parametrize` for running the same resume test with many cut points (1, 99, 100, 101, …) and every bad
   argument. The command line is tested as real processes (`subprocess`), the way the checker will run it.
-- **Dependency pinning: `requirements.txt` with exact `==` versions** (numpy 2.3.3, pytest 9.2.0 and its
-  dependencies). Considered: `uv` with `uv.lock`. `pip` and `venv` come with Python, so a stranger needs nothing
+- **Dependency pinning: `requirements.txt` with exact `==` versions** (numpy 2.3.3, pytest 9.2.0, ruff 0.17.6
+  and pytest's dependencies). Considered: `uv` with `uv.lock`. `pip` and `venv` come with Python, so a stranger needs nothing
   new; the pins were taken from `pip freeze` in a fresh environment, and CI installs exactly them.
 - **CI: GitHub Actions** (`.github/workflows/tests.yml`): on every push and pull request it sets up Python 3.12,
-  installs `requirements.txt` and runs `python -m pytest -v` and `python -m shoplearn --help`. Considered: no CI
+  installs `requirements.txt` and runs `ruff check .` (lint, pinned ruff 0.17.6), `python -m pytest -v` and
+  `python -m shoplearn --help`. Considered: no CI
   and running the tests by hand; that would not show anyone that the pushed code works.
 
 ## 3. Failure behaviour
