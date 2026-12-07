@@ -8,9 +8,11 @@ never with a Python traceback, and never writes ``--out``.
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import sys
 
+from shoplearn import report
 from shoplearn.checkpoint import CheckpointError, load, save
 from shoplearn.training import Settings, Trainer
 
@@ -74,6 +76,10 @@ def build_parser() -> argparse.ArgumentParser:
     train.add_argument("--epsilon", type=_float_in("epsilon", 0.0, 1.0, low_open=False),
                        help="exploration, in [0, 1]; default 0.2")
     train.set_defaults(handler=cmd_train)
+
+    evaluate = sub.add_parser("evaluate", help="print one JSON object: how good the saved policy is")
+    evaluate.add_argument("file", metavar="FILE", help="checkpoint written by train")
+    evaluate.set_defaults(handler=cmd_evaluate)
     return parser
 
 
@@ -100,6 +106,11 @@ def cmd_train(args: argparse.Namespace) -> int:
     trainer.train(args.days)
     save(trainer, args.out)
     print(f"trained {args.days} days (total {trainer.days_trained}), saved {args.out}", file=sys.stderr)
+    return 0
+
+
+def cmd_evaluate(args: argparse.Namespace) -> int:
+    print(json.dumps(report.evaluate(load(args.file))))
     return 0
 
 
