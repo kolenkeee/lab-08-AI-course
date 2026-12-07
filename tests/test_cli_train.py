@@ -123,3 +123,21 @@ def test_failed_resume_leaves_the_old_checkpoint_untouched(tmp_path):
             "--resume", tmp_path / "a.ckpt", "--out", tmp_path / "a.ckpt")
     assert r.returncode != 0
     assert (tmp_path / "a.ckpt").read_bytes() == before
+
+
+def test_out_in_a_missing_directory(tmp_path):
+    out = tmp_path / "no-such-dir" / "a.ckpt"
+    r = run("train", "--fee", 0, "--days", 5, "--seed", 0, "--out", out)
+    assert r.returncode != 0 and "Traceback" not in r.stderr and not out.exists()
+
+
+def test_resume_from_a_directory_instead_of_a_file(tmp_path):
+    r = run("train", "--fee", 0, "--days", 5, "--seed", 0,
+            "--resume", tmp_path, "--out", tmp_path / "out.ckpt")
+    assert_clean_failure(r, tmp_path / "out.ckpt", "checkpoint")
+
+
+def test_no_command_and_unknown_command():
+    for args in ((), ("fly",)):
+        r = run(*args)
+        assert r.returncode != 0 and "Traceback" not in r.stderr and "usage" in r.stderr
