@@ -74,7 +74,8 @@ def build_parser() -> argparse.ArgumentParser:
     train.add_argument("--resume", help="checkpoint to continue from")
     train.add_argument("--alpha", type=_float_in("alpha", 0.0, 1.0, low_open=True),
                        help="first step size, in (0, 1]; default 0.5")
-    train.add_argument("--half-life", type=_half_life, help="step-size half-life in visits, > 0 or inf; default 50")
+    train.add_argument("--half-life", type=_half_life,
+                       help="step-size half-life in visits, > 0 or inf; default 50")
     train.add_argument("--epsilon", type=_float_in("epsilon", 0.0, 1.0, low_open=False),
                        help="exploration, in [0, 1]; default 0.2")
     train.set_defaults(handler=cmd_train)

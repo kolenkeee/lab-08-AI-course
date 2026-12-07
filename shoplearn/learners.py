@@ -31,7 +31,10 @@ def epsilon_greedy(q: np.ndarray, state: int, epsilon: float, mask: np.ndarray,
 
 def q_update(q: np.ndarray, state: int, action: int, reward: float, next_state: int,
              alpha: float, gamma: float, mask: np.ndarray) -> None:
-    """One Q-learning step on q[state, action], in place: move a step alpha towards r + gamma * max Q(next)."""
+    """One Q-learning step on q[state, action], in place.
+
+    Moves q[state, action] a step alpha towards the target r + gamma * max over legal orders of Q(next).
+    """
     best_next = np.max(q[next_state, mask[next_state]])
     target = reward + gamma * best_next
     q[state, action] += alpha * (target - q[state, action])
