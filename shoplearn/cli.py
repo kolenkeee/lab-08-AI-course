@@ -80,6 +80,12 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate = sub.add_parser("evaluate", help="print one JSON object: how good the saved policy is")
     evaluate.add_argument("file", metavar="FILE", help="checkpoint written by train")
     evaluate.set_defaults(handler=cmd_evaluate)
+
+    compare = sub.add_parser("compare", help="run the three routes of Lab 07 and print one JSON object")
+    compare.add_argument("--fee", type=_int_at_least(0), required=True, help="delivery fee, integer >= 0")
+    compare.add_argument("--days", type=_int_at_least(1), required=True, help="days for Q-learning, >= 1")
+    compare.add_argument("--n-seeds", type=_int_at_least(2), required=True, help="seeds 0..K-1, K >= 2")
+    compare.set_defaults(handler=cmd_compare)
     return parser
 
 
@@ -111,6 +117,11 @@ def cmd_train(args: argparse.Namespace) -> int:
 
 def cmd_evaluate(args: argparse.Namespace) -> int:
     print(json.dumps(report.evaluate(load(args.file))))
+    return 0
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    print(json.dumps(report.compare(args.fee, args.days, args.n_seeds)))
     return 0
 
 
