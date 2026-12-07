@@ -11,6 +11,8 @@ import argparse
 import json
 import math
 import sys
+import time
+from pathlib import Path
 
 from shoplearn import report
 from shoplearn.checkpoint import CheckpointError, load, save
@@ -109,9 +111,12 @@ def cmd_train(args: argparse.Namespace) -> int:
                  for k in given if given[k] is not None and given[k] != stored[k]]
         if wrong:
             raise UsageError("the resume does not match the checkpoint: " + "; ".join(wrong))
+    started = time.perf_counter()
     trainer.train(args.days)
+    seconds = time.perf_counter() - started
     save(trainer, args.out)
-    print(f"trained {args.days} days (total {trainer.days_trained}), saved {args.out}", file=sys.stderr)
+    print(f"trained {args.days} days in {seconds:.2f} s (total {trainer.days_trained}), "
+          f"saved {args.out} ({Path(args.out).stat().st_size} bytes)", file=sys.stderr)
     return 0
 
 
